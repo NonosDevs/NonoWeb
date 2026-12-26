@@ -14,8 +14,15 @@ const random = gsap.utils.random
 const clamp = gsap.utils.clamp
 
 export function startBees(hero, scene) {
-  let width = hero.clientWidth
-  let unit = hero.offsetHeight / 1661
+  const field = hero.querySelector('.field')
+  let width, unit, lift
+  const measure = () => {
+    width = hero.clientWidth
+    unit = field.offsetWidth / 1440
+    // En pantallas bajas el campo sube (--lift en style.css) y el vuelo lo acompaña
+    lift = (1661 * unit - hero.offsetHeight) * 0.5
+  }
+  measure()
   const pointer = { x: -1e4, y: -1e4 }
 
   const bees = BEES.map((config, index) => {
@@ -32,12 +39,12 @@ export function startBees(hero, scene) {
       wait: 0,
       seed: index * 40,
       turn: { scaleX: -config.facing },
-      loop: { angle: 0 },
       facing: config.facing,
     }
     // Entra volando desde fuera hasta su sitio en el diseño
     bee.x = config.entry * width
-    bee.y = bee.plan.home[1] * unit - 120
+    bee.y = bee.plan.home[1] * unit - lift - 120
+    bee.size = element.offsetWidth
     bee.goal = { x: bee.plan.home[0], y: bee.plan.home[1] }
     bee.wait = 3.5
     return bee
@@ -61,11 +68,6 @@ export function startBees(hero, scene) {
     gsap.to(bee.turn, { scaleX: -facing, duration: 0.35, ease: 'power2.inOut', overwrite: true })
   }
 
-  const spin = (bee) => {
-    if (gsap.isTweening(bee.loop)) return
-    gsap.fromTo(bee.loop, { angle: 0 }, { angle: -360 * bee.facing, duration: 0.9, ease: 'power2.inOut' })
-  }
-
   const tick = (time, delta) => {
     if (scene.paused || !scene.visible) return
     const dt = Math.min(delta, 50) / 1000
@@ -76,7 +78,7 @@ export function startBees(hero, scene) {
       if (bee.wait < 0) newGoal(bee)
 
       const goalX = bee.goal.x * width
-      const goalY = bee.goal.y * unit + scrolled * 0.45
+      const goalY = bee.goal.y * unit - lift + scrolled * 0.45
       const dx = bee.x - pointer.x
       const dy = bee.y - pointer.y - scrolled
       const near = Math.hypot(dx, dy)
@@ -110,20 +112,13 @@ export function startBees(hero, scene) {
       const t = time + bee.seed
       const hoverX = (Math.sin(t * 1.9) + Math.sin(t * 3.1) * 0.5) * 7 * unit
       const hoverY = (Math.sin(t * 2.7) + Math.sin(t * 4.3) * 0.4) * 9 * unit
-      const tilt = clamp(-16, 16, bee.vx * 0.05) + Math.sin(t * 2.3) * 2.5 + bee.loop.angle
-      const loopLift = Math.sin((Math.abs(bee.loop.angle) / 360) * Math.PI) * -70 * unit
+      const tilt = clamp(-16, 16, bee.vx * 0.05) + Math.sin(t * 2.3) * 2.5
 
-      bee.element.style.transform = `translate3d(${bee.x + hoverX}px, ${bee.y + hoverY + loopLift}px, 0) rotate(${tilt}deg)`
+      bee.element.style.transform = `translate3d(${bee.x + hoverX}px, ${bee.y + hoverY}px, 0) rotate(${tilt}deg)`
       bee.art.style.transform = `scaleX(${bee.turn.scaleX})`
     }
   }
 
-  const measure = () => {
-    width = hero.clientWidth
-    unit = hero.offsetHeight / 1661
-    for (const bee of bees) bee.size = bee.element.offsetWidth
-  }
-  measure()
   const onMove = (event) => {
     if (event.pointerType === 'touch') return
     pointer.x = event.clientX
@@ -132,21 +127,14 @@ export function startBees(hero, scene) {
   const onLeave = () => {
     pointer.x = pointer.y = -1e4
   }
-  const onDown = (event) => {
-    // Basta con pulsar cerca: la abeja ya se está apartando
-    if (scene.paused) return
-    for (const bee of bees) {
-      const box = bee.element.getBoundingClientRect()
-      const distance = Math.hypot(event.clientX - (box.left + box.width / 2), event.clientY - (box.top + box.height / 2))
-      if (distance < bee.size * 0.75) spin(bee)
-    }
-  }
 
-  const observer = new ResizeObserver(measure)
+  const observer = new ResizeObserver(() => {
+    measure()
+    for (const bee of bees) bee.size = bee.element.offsetWidth
+  })
   observer.observe(hero)
   window.addEventListener('pointermove', onMove, { passive: true })
   document.documentElement.addEventListener('pointerleave', onLeave)
-  hero.addEventListener('pointerdown', onDown)
   gsap.ticker.add(tick)
 
   return () => {
@@ -154,9 +142,8 @@ export function startBees(hero, scene) {
     observer.disconnect()
     window.removeEventListener('pointermove', onMove)
     document.documentElement.removeEventListener('pointerleave', onLeave)
-    hero.removeEventListener('pointerdown', onDown)
-    for (const { element, art, turn, loop } of bees) {
-      gsap.killTweensOf([turn, loop])
+    for (const { element, art, turn } of bees) {
+      gsap.killTweensOf(turn)
       element.style.transform = art.style.transform = ''
     }
   }

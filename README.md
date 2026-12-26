@@ -14,7 +14,7 @@ npm run preview  # sirve dist/
 - `index.html`: contenido, SEO y datos estructurados.
 - `src/style.css`: escena, tamaños y animación de nubes, letras y alas. `--u` equivale a 1 px del lienzo de 1440.
 - `src/parallax.js`: profundidad con el scroll y el puntero.
-- `src/bees.js`: vuelo de las abejas. Huyen del puntero y giran al pulsarlas.
+- `src/bees.js`: vuelo de las abejas. Huyen del puntero.
 - `src/wind.js`: viento en los girasoles (Three.js, se carga después de pintar la página).
 - `vercel.json`: cabeceras de seguridad y caché.
 

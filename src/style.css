@@ -9,6 +9,8 @@
 /* --u = 1 px del lienzo de FigCraft (1440 de ancho). En vertical manda la altura. */
 :root {
   --u: calc(100vw / 1440);
+  /* En pantallas más bajas que el lienzo (900), el campo sube para que se vea al entrar */
+  --lift: clamp(0px, 0.8 * (900 * var(--u) - 100svh), 220 * var(--u));
   --art-x: 0px;
   --cloud-scale: 1;
   --bee-scale: 1;
@@ -161,7 +163,7 @@ img {
 /* Escena */
 .hero {
   position: relative;
-  height: calc(1661 * var(--u));
+  height: calc(1661 * var(--u) - var(--lift));
   overflow: clip;
   background: #f4811f;
   isolation: isolate;
@@ -218,20 +220,20 @@ img {
 .letter-4 { --x: 1018.41; --w: 282.03; --delay: 0.32s; }
 
 .mountains {
-  top: calc(319 * var(--u));
+  top: calc(319 * var(--u) - 0.8 * var(--lift));
   left: calc(var(--art-x) - 28.8 * var(--u));
   width: calc(1497.6 * var(--u));
 }
 
 .soil {
   position: absolute;
-  inset: calc(1000 * var(--u)) 0 0;
+  inset: calc(1000 * var(--u) - var(--lift)) 0 0;
   background: linear-gradient(#193a1d calc(163 * var(--u)), #262f15 calc(287 * var(--u)), #000 calc(534 * var(--u)));
 }
 
 .flowers {
   position: absolute;
-  top: calc(450 * var(--u));
+  top: calc(450 * var(--u) - var(--lift));
   left: 0;
   width: 100%;
   height: calc(1030 * var(--u));
@@ -315,7 +317,7 @@ img {
   left: 0;
   width: calc(var(--w) * var(--u) * var(--bee-scale));
   margin: calc(var(--w) * var(--u) * var(--bee-scale) * -0.5);
-  transform: translate(calc(var(--x) * 1vw), calc(var(--y) * var(--u)));
+  transform: translate(calc(var(--x) * 1vw), calc(var(--y) * var(--u) - 0.5 * var(--lift)));
 }
 
 .bee-a { --w: 186; --x: 28; --y: 405; }
@@ -354,7 +356,7 @@ img {
   top: calc(198 * var(--u));
   left: 50%;
   width: calc(297 * var(--u));
-  height: calc(774 * var(--u));
+  height: calc(774 * var(--u) - var(--lift));
   transform: translateX(-50%);
   /* Gris en modo saturación: quita el color a todo lo que pasa por detrás */
   background: #808080;
