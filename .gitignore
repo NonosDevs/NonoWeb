@@ -1,0 +1,12 @@
+node_modules
+dist
+.vercel
+.env*
+.DS_Store
+.playwright-cli
+.claude
+.agents
+.mcp.json
+CLAUDE.md
+*.figcraft
+*.log

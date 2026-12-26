@@ -1,0 +1,519 @@
+@font-face {
+  font-family: 'Lexend';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../node_modules/@fontsource-variable/lexend/files/lexend-latin-wght-normal.woff2') format('woff2');
+}
+
+/* --u = 1 px del lienzo de FigCraft (1440 de ancho). En vertical manda la altura. */
+:root {
+  --u: calc(100vw / 1440);
+  --art-x: 0px;
+  --cloud-scale: 1;
+  --bee-scale: 1;
+  --name-x: calc(69.8 * var(--u));
+  --name-y: calc(103.5 * var(--u));
+  --name-u: var(--u);
+  --cream: oklch(0.94 0.07 86);
+  --smoke: oklch(0.2 0.008 40 / 0.62);
+  --black: #000;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--black);
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  color: var(--cream);
+  font-family: 'Lexend', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+::selection {
+  background: var(--cream);
+  color: oklch(0.2 0.008 40);
+}
+
+:focus-visible {
+  outline: 3px solid var(--cream);
+  outline-offset: 4px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.skip {
+  position: fixed;
+  z-index: 20;
+  top: 16px;
+  left: 16px;
+  padding: 14px 20px;
+  border-radius: 999px;
+  background: var(--cream);
+  color: oklch(0.2 0.008 40);
+  transform: translateY(-200%);
+}
+
+.skip:focus {
+  transform: none;
+}
+
+/* Menú de cristal ahumado */
+.nav {
+  position: fixed;
+  z-index: 10;
+  top: max(14px, env(safe-area-inset-top));
+  left: 50%;
+  width: min(638px, 100% - 24px);
+  transform: translateX(-50%);
+  /* backwards, no both: una opacidad animada activa anularía el desenfoque del cristal */
+  animation: nav-in 0.7s 0.35s var(--ease-out) backwards;
+}
+
+.nav nav {
+  display: flex;
+  justify-content: space-between;
+  height: 64px;
+  padding: 0 18px;
+  border-radius: 32px;
+  background: var(--smoke);
+  -webkit-backdrop-filter: blur(10px) saturate(1.5);
+  backdrop-filter: blur(10px) saturate(1.5);
+  box-shadow: inset 0 0 0 1px oklch(1 0 0 / 0.16), inset 0 1px 0 oklch(1 0 0 / 0.22);
+}
+
+.nav a {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 0 22px;
+  border-radius: 24px;
+  color: var(--cream);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.nav a:focus-visible {
+  outline-offset: -8px;
+}
+
+.nav a::after {
+  content: '';
+  position: absolute;
+  right: 22px;
+  bottom: 15px;
+  left: 22px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s var(--ease-out);
+}
+
+@media (hover: hover) {
+  .nav a:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+.nav a:active {
+  opacity: 0.75;
+}
+
+/* Escena */
+.hero {
+  position: relative;
+  height: calc(1661 * var(--u));
+  overflow: clip;
+  background: #f4811f;
+  isolation: isolate;
+}
+
+.sky,
+.mountains,
+.field,
+.stems {
+  position: absolute;
+  height: auto;
+}
+
+.sky {
+  top: 0;
+  left: -3vw;
+  width: 106vw;
+  height: calc(830 * var(--u));
+  object-fit: cover;
+  object-position: 0 0;
+}
+
+.name {
+  position: absolute;
+  top: var(--name-y);
+  left: var(--name-x);
+  margin: 0;
+}
+
+.letters {
+  display: block;
+}
+
+.letter {
+  position: absolute;
+  top: 0;
+  width: calc(var(--w) * var(--name-u));
+  left: calc(var(--x) * var(--name-u));
+  overflow: visible;
+}
+
+.letter path {
+  animation: rise 1.25s var(--delay) var(--ease-out) both;
+}
+
+.letter .mid,
+.letter .tall {
+  display: none;
+}
+
+.letter-1 { --x: 0; --w: 278.91; --delay: 0.05s; }
+.letter-2 { --x: 341.03; --w: 282.03; --delay: 0.17s; }
+.letter-3 { --x: 677.38; --w: 278.91; --delay: 0.26s; }
+.letter-4 { --x: 1018.41; --w: 282.03; --delay: 0.32s; }
+
+.mountains {
+  top: calc(319 * var(--u));
+  left: calc(var(--art-x) - 28.8 * var(--u));
+  width: calc(1497.6 * var(--u));
+}
+
+.soil {
+  position: absolute;
+  inset: calc(1000 * var(--u)) 0 0;
+  background: linear-gradient(#193a1d calc(163 * var(--u)), #262f15 calc(287 * var(--u)), #000 calc(534 * var(--u)));
+}
+
+.flowers {
+  position: absolute;
+  top: calc(450 * var(--u));
+  left: 0;
+  width: 100%;
+  height: calc(1030 * var(--u));
+}
+
+.field,
+.stems {
+  left: var(--art-x);
+  width: calc(1440 * var(--u));
+}
+
+.field {
+  top: 0;
+  mask-image: linear-gradient(#000 72%, transparent 96%);
+}
+
+.stems {
+  top: calc(226 * var(--u));
+  mask-image: linear-gradient(#000 60%, transparent 88%);
+}
+
+.wind {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+
+.wind-ready .wind {
+  opacity: 1;
+}
+
+.wind-ready .field,
+.wind-ready .stems {
+  visibility: hidden;
+}
+
+/* Nubes: cruzan el cielo y vuelven a entrar por la izquierda */
+.clouds {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.cloud {
+  position: absolute;
+  top: calc(var(--y) * var(--u));
+  left: 0;
+  width: calc(var(--w) * var(--u) * var(--cloud-scale));
+  animation: drift var(--t) linear infinite;
+  animation-delay: calc(var(--t) * var(--start) * -1);
+}
+
+.cloud img {
+  width: 100%;
+  height: auto;
+  animation: bob calc(var(--t) / 14) ease-in-out infinite alternate;
+}
+
+/* --start = (x + ancho) / (1440 + ancho), para arrancar donde está en el diseño */
+.cloud-1 { --y: 69.5; --w: 403; --t: 125s; --start: 0.2195; }
+.cloud-2 { --y: 119; --w: 225; --t: 150s; --start: 0.5469; }
+.cloud-3 { --y: 104; --w: 92; --t: 185s; --start: 0.327; }
+.cloud-4 { --y: 86; --w: 180; --t: 160s; --start: 0.704; }
+.cloud-5 { --y: 169; --w: 135; --t: 172s; --start: 0.846; }
+.cloud-6 { --y: 124; --w: 92; --t: 178s; --start: 0.42; }
+.cloud-7 { --y: 208; --w: 84; --t: 210s; --start: 0.334; }
+.cloud-8 { --y: 196; --w: 95; --t: 196s; --start: 0.665; }
+
+/* Abejas: vuelo en bees.js, aleteo aquí */
+.bees {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.bee {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(var(--w) * var(--u) * var(--bee-scale));
+  margin: calc(var(--w) * var(--u) * var(--bee-scale) * -0.5);
+  transform: translate(calc(var(--x) * 1vw), calc(var(--y) * var(--u)));
+}
+
+.bee-a { --w: 186; --x: 28; --y: 405; }
+.bee-b { --w: 284; --x: 78.4; --y: 535; }
+
+.bee-art {
+  position: relative;
+}
+
+.bee-a .bee-art {
+  transform: scaleX(-1);
+}
+
+.bee img {
+  width: 100%;
+  height: auto;
+}
+
+.bee .wing {
+  position: absolute;
+  inset: 0;
+  animation: flap 0.075s linear infinite alternate;
+}
+
+.bee .near {
+  animation-delay: -0.02s;
+}
+
+.bee-a .far { transform-origin: 55% 37.8%; }
+.bee-a .near { transform-origin: 49.7% 47.3%; }
+.bee-b .far { transform-origin: 47.3% 32.6%; }
+.bee-b .near { transform-origin: 39.8% 44.1%; }
+
+.portrait {
+  position: absolute;
+  top: calc(198 * var(--u));
+  left: 50%;
+  width: calc(297 * var(--u));
+  height: calc(774 * var(--u));
+  transform: translateX(-50%);
+  /* Gris en modo saturación: quita el color a todo lo que pasa por detrás */
+  background: #808080;
+  mix-blend-mode: saturation;
+  pointer-events: none;
+}
+
+/* Cierre provisional */
+.next {
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+  padding: 32px 24px 34svh;
+  text-align: center;
+}
+
+.next h2 {
+  margin: 0;
+  font-size: clamp(2.5rem, 1.6rem + 3.6vw, 5rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  scroll-margin-top: 34svh;
+}
+
+.next h2:focus {
+  outline: none;
+}
+
+#about,
+#contact {
+  position: absolute;
+}
+
+.next p {
+  max-width: 34ch;
+  margin: 0;
+  color: oklch(0.82 0.05 86);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  text-wrap: balance;
+}
+
+.next a {
+  padding: 14px 4px;
+  color: oklch(0.82 0.16 72);
+  font-weight: 500;
+  text-underline-offset: 6px;
+}
+
+.motion {
+  position: fixed;
+  z-index: 10;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--smoke);
+  color: var(--cream);
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(10px) saturate(1.5);
+  backdrop-filter: blur(10px) saturate(1.5);
+  transition: transform 0.16s ease-out;
+}
+
+.motion[hidden] {
+  display: none;
+}
+
+.motion:active {
+  transform: scale(0.94);
+}
+
+.motion svg {
+  width: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.i-play,
+.paused .i-pause {
+  display: none;
+}
+
+.paused .i-play {
+  display: inline;
+}
+
+.paused .cloud,
+.paused .cloud img,
+.paused .wing {
+  animation-play-state: paused;
+}
+
+@keyframes rise {
+  from { transform: translateY(105%); }
+}
+
+@keyframes nav-in {
+  from { opacity: 0; transform: translate(-50%, -20px); }
+}
+
+@keyframes drift {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100vw); }
+}
+
+@keyframes bob {
+  from { transform: translateY(-4%); }
+  to { transform: translateY(5%); }
+}
+
+@keyframes flap {
+  from { transform: rotate(-20deg) scaleY(1.02); }
+  to { transform: rotate(13deg) scaleY(0.9); }
+}
+
+/* Vertical: el paisaje llena la altura y las letras se estiran, sin deformar el trazo */
+@media (max-aspect-ratio: 11/10) {
+  :root {
+    --u: calc(100svh / 900);
+    --art-x: calc((100vw - 1440 * var(--u)) / 2);
+    --cloud-scale: 0.62;
+    --bee-scale: 0.8;
+    --name-x: 4vw;
+    --name-u: calc(92vw / 1300.4);
+    --name-y: calc(130 * var(--u));
+  }
+
+  .letter .wide { display: none; }
+  .letter .mid { display: inline; }
+  .portrait { width: min(34vw, 297 * var(--u)); }
+  .bee-a { --x: 24; --y: 470; }
+  .bee-b { --x: 76; --y: 640; }
+}
+
+@media (max-aspect-ratio: 6/10) {
+  :root { --bee-scale: 0.56; }
+  .letter .mid { display: none; }
+  .letter .tall { display: inline; }
+}
+
+@media (max-width: 700px) {
+  .nav nav { height: 56px; padding: 0 6px; }
+  .nav a { padding: 0 clamp(8px, 3vw, 22px); font-size: clamp(0.8125rem, 3.9vw, 1.125rem); }
+  .nav a::after { right: 14px; bottom: 13px; left: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .nav, .letter path, .cloud, .cloud img, .bee .wing { animation: none; }
+  .cloud { transform: translateX(calc(var(--start) * (100vw + 100%) - 100%)); }
+  .nav a::after, .motion { transition: none; }
+}

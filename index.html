@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Nono | Web Developer Portfolio</title>
+    <meta name="description" content="Portfolio of Nono, a web developer. Step into an animated sunflower field where the clouds drift, the bees fly and the flowers move with the wind." />
+    <meta name="theme-color" content="#fba11b" />
+    <link rel="canonical" href="%SITE_URL%/" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="%SITE_URL%/" />
+    <meta property="og:title" content="Nono | Web Developer Portfolio" />
+    <meta property="og:description" content="An animated sunflower field: the portfolio of Nono, a web developer." />
+    <meta property="og:image" content="%SITE_URL%/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The name Nono in tall red letters rising behind green mountains, over a field of sunflowers" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" as="image" type="image/webp" href="/src/assets/img/sky.webp" fetchpriority="high" />
+    <link rel="preload" as="font" type="font/woff2" href="/node_modules/@fontsource-variable/lexend/files/lexend-latin-wght-normal.woff2" crossorigin />
+    <link rel="stylesheet" href="/src/style.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          { "@type": "WebSite", "@id": "%SITE_URL%/#website", "url": "%SITE_URL%/", "name": "Nono", "inLanguage": "en", "publisher": { "@id": "%SITE_URL%/#person" } },
+          { "@type": "Person", "@id": "%SITE_URL%/#person", "name": "Nono", "jobTitle": "Web Developer", "url": "%SITE_URL%/" }
+        ]
+      }
+    </script>
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#portfolio">Skip to content</a>
+    <svg class="defs" aria-hidden="true" focusable="false"><defs><linearGradient id="ink-wide" gradientUnits="userSpaceOnUse" x1="0" y1="122" x2="0" y2="385"><stop stop-color="#be1e1e"/><stop offset="1" stop-color="#212120"/></linearGradient><linearGradient id="ink-mid" gradientUnits="userSpaceOnUse" x1="0" y1="221" x2="0" y2="665"><stop stop-color="#be1e1e"/><stop offset="1" stop-color="#212120"/></linearGradient><linearGradient id="ink-tall" gradientUnits="userSpaceOnUse" x1="0" y1="422" x2="0" y2="1235"><stop stop-color="#be1e1e"/><stop offset="1" stop-color="#212120"/></linearGradient></defs></svg>
+
+    <header class="nav">
+      <nav aria-label="Main">
+        <a href="#about">About me</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="top">
+        <img class="sky" src="/src/assets/img/sky.webp" width="1365" height="768" alt="" fetchpriority="high" />
+
+        <h1 class="name">
+          <span class="sr-only">Nono</span>
+          <span class="letters" aria-hidden="true">
+          <svg class="letter letter-1" viewBox="0 0 278.91 580" focusable="false"><path class="wide" fill="url(#ink-wide)" d="M0 573.44L0 5.86L64.84 5.86L220.31 441.41L208.2 451.56L208.2 5.86L278.91 5.86L278.91 573.44L213.28 573.44L58.59 151.56L70.7 141.41L70.7 573.44Z"/><path class="mid" fill="url(#ink-mid)" d="M0 5.86H70.7V903.4H0ZM5.2 5.86H64.8L267.6 903.4H213.3ZM208.2 5.86H278.9V903.4H208.2Z"/><path class="tall" fill="url(#ink-tall)" d="M0 5.86H70.7V1573.4H0ZM5.2 5.86H64.8L267.6 1573.4H213.3ZM208.2 5.86H278.9V1573.4H208.2Z"/></svg>
+          <svg class="letter letter-2" viewBox="0 0 282.03 580" focusable="false"><path class="wide" fill="url(#ink-wide)" d="M141.01 579.69Q96.48 579.69 64.84 562.89Q33.2 546.09 16.6 514.26Q0 482.42 0 437.11L0 142.58Q0 96.88 16.6 65.04Q33.2 33.2 64.84 16.6Q96.48 0 141.01 0Q185.94 0 217.38 16.6Q248.83 33.2 265.43 65.04Q282.03 96.88 282.03 142.58L282.03 437.11Q282.03 482.42 265.43 514.26Q248.83 546.09 217.38 562.89Q185.94 579.69 141.01 579.69ZM141.01 507.42Q172.66 507.42 190.23 489.45Q207.81 471.49 207.81 439.45L207.81 140.23Q207.81 107.81 190.23 90.04Q172.66 72.27 141.01 72.27Q108.98 72.27 91.6 90.04Q74.22 107.81 74.22 140.23L74.22 439.45Q74.22 471.49 91.6 489.45Q108.98 507.42 141.01 507.42Z"/><path class="mid" fill="url(#ink-mid)" d="M141.01 909.69Q96.48 909.69 64.84 892.89Q33.2 876.09 16.6 844.26Q0 812.42 0 767.11L0 142.58Q0 96.88 16.6 65.04Q33.2 33.2 64.84 16.6Q96.48 0 141.01 0Q185.94 0 217.38 16.6Q248.83 33.2 265.43 65.04Q282.03 96.88 282.03 142.58L282.03 767.11Q282.03 812.42 265.43 844.26Q248.83 876.09 217.38 892.89Q185.94 909.69 141.01 909.69ZM141.01 837.42Q172.66 837.42 190.23 819.45Q207.81 801.49 207.81 769.45L207.81 140.23Q207.81 107.81 190.23 90.04Q172.66 72.27 141.01 72.27Q108.98 72.27 91.6 90.04Q74.22 107.81 74.22 140.23L74.22 769.45Q74.22 801.49 91.6 819.45Q108.98 837.42 141.01 837.42Z"/><path class="tall" fill="url(#ink-tall)" d="M141.01 1579.69Q96.48 1579.69 64.84 1562.89Q33.2 1546.09 16.6 1514.26Q0 1482.42 0 1437.11L0 142.58Q0 96.88 16.6 65.04Q33.2 33.2 64.84 16.6Q96.48 0 141.01 0Q185.94 0 217.38 16.6Q248.83 33.2 265.43 65.04Q282.03 96.88 282.03 142.58L282.03 1437.11Q282.03 1482.42 265.43 1514.26Q248.83 1546.09 217.38 1562.89Q185.94 1579.69 141.01 1579.69ZM141.01 1507.42Q172.66 1507.42 190.23 1489.45Q207.81 1471.49 207.81 1439.45L207.81 140.23Q207.81 107.81 190.23 90.04Q172.66 72.27 141.01 72.27Q108.98 72.27 91.6 90.04Q74.22 107.81 74.22 140.23L74.22 1439.45Q74.22 1471.49 91.6 1489.45Q108.98 1507.42 141.01 1507.42Z"/></svg>
+          <svg class="letter letter-3" viewBox="0 0 278.91 580" focusable="false"><path class="wide" fill="url(#ink-wide)" d="M0 573.44L0 5.86L64.84 5.86L220.31 441.41L208.2 451.56L208.2 5.86L278.91 5.86L278.91 573.44L213.28 573.44L58.59 151.56L70.7 141.41L70.7 573.44Z"/><path class="mid" fill="url(#ink-mid)" d="M0 5.86H70.7V903.4H0ZM5.2 5.86H64.8L267.6 903.4H213.3ZM208.2 5.86H278.9V903.4H208.2Z"/><path class="tall" fill="url(#ink-tall)" d="M0 5.86H70.7V1573.4H0ZM5.2 5.86H64.8L267.6 1573.4H213.3ZM208.2 5.86H278.9V1573.4H208.2Z"/></svg>
+          <svg class="letter letter-4" viewBox="0 0 282.03 580" focusable="false"><path class="wide" fill="url(#ink-wide)" d="M141.01 579.69Q96.48 579.69 64.84 562.89Q33.2 546.09 16.6 514.26Q0 482.42 0 437.11L0 142.58Q0 96.88 16.6 65.04Q33.2 33.2 64.84 16.6Q96.48 0 141.01 0Q185.94 0 217.38 16.6Q248.83 33.2 265.43 65.04Q282.03 96.88 282.03 142.58L282.03 437.11Q282.03 482.42 265.43 514.26Q248.83 546.09 217.38 562.89Q185.94 579.69 141.01 579.69ZM141.01 507.42Q172.66 507.42 190.23 489.45Q207.81 471.49 207.81 439.45L207.81 140.23Q207.81 107.81 190.23 90.04Q172.66 72.27 141.01 72.27Q108.98 72.27 91.6 90.04Q74.22 107.81 74.22 140.23L74.22 439.45Q74.22 471.49 91.6 489.45Q108.98 507.42 141.01 507.42Z"/><path class="mid" fill="url(#ink-mid)" d="M141.01 909.69Q96.48 909.69 64.84 892.89Q33.2 876.09 16.6 844.26Q0 812.42 0 767.11L0 142.58Q0 96.88 16.6 65.04Q33.2 33.2 64.84 16.6Q96.48 0 141.01 0Q185.94 0 217.38 16.6Q248.83 33.2 265.43 65.04Q282.03 96.88 282.03 142.58L282.03 767.11Q282.03 812.42 265.43 844.26Q248.83 876.09 217.38 892.89Q185.94 909.69 141.01 909.69ZM141.01 837.42Q172.66 837.42 190.23 819.45Q207.81 801.49 207.81 769.45L207.81 140.23Q207.81 107.81 190.23 90.04Q172.66 72.27 141.01 72.27Q108.98 72.27 91.6 90.04Q74.22 107.81 74.22 140.23L74.22 769.45Q74.22 801.49 91.6 819.45Q108.98 837.42 141.01 837.42Z"/><path class="tall" fill="url(#ink-tall)" d="M141.01 1579.69Q96.48 1579.69 64.84 1562.89Q33.2 1546.09 16.6 1514.26Q0 1482.42 0 1437.11L0 142.58Q0 96.88 16.6 65.04Q33.2 33.2 64.84 16.6Q96.48 0 141.01 0Q185.94 0 217.38 16.6Q248.83 33.2 265.43 65.04Q282.03 96.88 282.03 142.58L282.03 1437.11Q282.03 1482.42 265.43 1514.26Q248.83 1546.09 217.38 1562.89Q185.94 1579.69 141.01 1579.69ZM141.01 1507.42Q172.66 1507.42 190.23 1489.45Q207.81 1471.49 207.81 1439.45L207.81 140.23Q207.81 107.81 190.23 90.04Q172.66 72.27 141.01 72.27Q108.98 72.27 91.6 90.04Q74.22 107.81 74.22 140.23L74.22 1439.45Q74.22 1471.49 91.6 1489.45Q108.98 1507.42 141.01 1507.42Z"/></svg>
+          </span>
+        </h1>
+
+        <img class="mountains" src="/src/assets/img/mountains.webp" srcset="/src/assets/img/mountains-960.webp 960w, /src/assets/img/mountains.webp 1365w" sizes="(max-aspect-ratio: 11/10) 160vh, 104vw" width="1365" height="768" alt="" fetchpriority="high" />
+        <div class="soil"></div>
+
+        <div class="clouds" aria-hidden="true">
+          <div class="cloud cloud-1"><img src="/src/assets/img/cloud-1.webp" width="403" height="229" alt="" /></div>
+          <div class="cloud cloud-2"><img src="/src/assets/img/cloud-2.webp" width="225" height="158" alt="" /></div>
+          <div class="cloud cloud-3"><img src="/src/assets/img/cloud-3.webp" width="110" height="95" alt="" /></div>
+          <div class="cloud cloud-4"><img src="/src/assets/img/cloud-4.webp" width="199" height="114" alt="" /></div>
+          <div class="cloud cloud-5"><img src="/src/assets/img/cloud-5.webp" width="157" height="99" alt="" /></div>
+          <div class="cloud cloud-6"><img src="/src/assets/img/cloud-6.webp" width="113" height="104" alt="" /></div>
+          <div class="cloud cloud-7"><img src="/src/assets/img/cloud-7.webp" width="81" height="63" alt="" /></div>
+          <div class="cloud cloud-8"><img src="/src/assets/img/cloud-8.webp" width="89" height="72" alt="" /></div>
+        </div>
+
+        <div class="flowers">
+          <img class="field" src="/src/assets/img/field.webp" srcset="/src/assets/img/field-960.webp 960w, /src/assets/img/field.webp 1376w" sizes="(max-aspect-ratio: 11/10) 160vh, 100vw" width="1376" height="768" alt="" fetchpriority="low" />
+          <img class="stems" src="/src/assets/img/stems.webp" srcset="/src/assets/img/stems-960.webp 960w, /src/assets/img/stems.webp 1376w" sizes="(max-aspect-ratio: 11/10) 160vh, 100vw" width="1376" height="768" alt="" fetchpriority="low" />
+        </div>
+
+        <div class="bees" aria-hidden="true">
+          <div class="bee bee-a">
+            <div class="bee-art">
+              <img class="wing far" src="/src/assets/img/bee-a-far.webp" width="495" height="566" alt="" fetchpriority="low" />
+              <img src="/src/assets/img/bee-a-body.webp" width="495" height="566" alt="" fetchpriority="low" />
+              <img class="wing near" src="/src/assets/img/bee-a-near.webp" width="495" height="566" alt="" fetchpriority="low" />
+            </div>
+          </div>
+          <div class="bee bee-b">
+            <div class="bee-art">
+              <img class="wing far" src="/src/assets/img/bee-b-far.webp" width="482" height="485" alt="" fetchpriority="low" />
+              <img src="/src/assets/img/bee-b-body.webp" width="482" height="485" alt="" fetchpriority="low" />
+              <img class="wing near" src="/src/assets/img/bee-b-near.webp" width="482" height="485" alt="" fetchpriority="low" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Hueco de la foto: de momento, una ventana en blanco y negro -->
+        <div class="portrait"></div>
+      </section>
+
+      <!-- Destino provisional del menú hasta que existan las secciones -->
+      <section class="next">
+        <span id="about"></span><span id="contact"></span>
+        <h2 id="portfolio" tabindex="-1">Still growing</h2>
+        <p>My projects, my story and a way to reach me are on their way.</p>
+        <a href="#top">Back to the sunflowers</a>
+      </section>
+    </main>
+
+    <button class="motion" type="button" aria-pressed="false" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="i-pause" d="M8 5v14M16 5v14" /><path class="i-play" d="M8 5l11 7-11 7z" /></svg>
+      <span class="sr-only">Pause animations</span>
+    </button>
+  </body>
+</html>
